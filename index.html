@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shiya &amp; Adil – Wedding Invitation</title>
+<meta name="description" content="Wedding reception of Shiya &amp; Adil · Wednesday, 23 December 2026 · KT Convention Centre, Wandoor">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, formal, quiet — an heirloom card, not a website
+   IDEA: embossed ivory card stock with a bouquet at its foot; a wine wax seal holds it shut, the card parts like two doors
+   PICTURE: the supplied embossed floral paper + burgundy/blush bouquet fills the cover and hero
+   COLOUR and TYPE: ivory paper, warm ink #3b3133, wine #7a1f2b from the peonies, blush #c98b8b, a touch of gold on the seal; Cormorant Garamond + Jost
+   LAYOUT: one narrow centred column (max 560px) like a printed card; sections on the same paper, bouquet returns in the footer */
+:root{--bg:#e9e4dc;--card:#f2efe8;--ink:#3b3133;--soft:#7d6a66;--wine:#7a1f2b;--blush:#c98b8b;--gold:#b8955a;--line:#dccfc4;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Jost,"Avenir Next",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+.ar{font-family:Amiri,serif;font-size:22px;color:var(--wine);direction:rtl}
+.wrap{position:relative;max-width:560px;margin:0 auto;background:var(--card) url(assets/paper.jpg) top center/100% auto repeat-y;min-height:100vh;box-shadow:0 0 60px rgba(60,35,35,.14)}
+.lab{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--soft)}
+h2{font:500 clamp(30px,8vw,40px)/1.1 "Cormorant Garamond",Georgia,serif;margin:.2em 0 0;text-wrap:balance}
+.sec{padding:64px 28px;text-align:center}
+.orn{display:block;margin:0 auto 18px;width:120px;height:14px;color:var(--blush)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s ease}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- COVER: embossed envelope, four flaps open in 3D ---------- */
+#cover{position:fixed;inset:0;z-index:50;overflow:hidden;background:var(--bg);cursor:pointer;transition:background-color .4s ease .3s,visibility 0s 2.9s}
+#cover.open{background-color:transparent;visibility:hidden;pointer-events:none}
+.stage{position:absolute;left:50%;top:50%;width:max(56.27vh,min(100vw,560px));aspect-ratio:736/1308;transform:translate(-50%,-50%);perspective:1800px;transform-style:preserve-3d}
+.flap{position:absolute;inset:0;transition:transform 1.4s cubic-bezier(.55,.05,.3,1),opacity .5s ease;will-change:transform}
+.flap i,.flap i{position:absolute;inset:0;background:url(assets/envelope.jpg) center/100% 100% no-repeat}
+.f-top{z-index:4;transform-origin:50% 0}
+.f-top i{clip-path:polygon(2.45% 0,100% 0,100% 1.83%,50% 47.02%)}
+.f-bot{z-index:3;transform-origin:50% 100%}
+.f-bot i{clip-path:polygon(0 87.92%,54.35% 52.06%,100% 90.98%,100% 100%,0 100%)}
+.f-l{z-index:2;transform-origin:0 50%}
+.f-l i{clip-path:polygon(0 0,2.45% 0,50% 47.02%,54.35% 52.06%,0 87.92%)}
+.f-r{z-index:2;transform-origin:100% 50%}
+.f-r i{clip-path:polygon(100% 1.83%,100% 90.98%,54.35% 52.06%,50% 47.02%)}
+#cover.open .f-top{transform:rotateX(96deg);opacity:0;transition-delay:.35s,1.25s}
+#cover.open .f-bot{transform:rotateX(-96deg);opacity:0;transition-delay:.9s,1.8s}
+#cover.open .f-l{transform:rotateY(-96deg);opacity:0;transition-delay:1.2s,2.1s}
+#cover.open .f-r{transform:rotateY(96deg);opacity:0;transition-delay:1.2s,2.1s}
+.cv-ar{position:absolute;left:0;right:0;top:max(7%,calc(50% - 50vh + 34px));text-align:center;direction:rtl;font:400 clamp(22px,6.4vw,30px)/1.6 Amiri,serif;color:#6e5638;text-shadow:0 1px 0 rgba(255,255,255,.85),0 0 14px rgba(250,246,238,.95)}
+.tag{position:absolute;z-index:6;left:42.12%;top:46.02%;width:16.3%;padding:0;border:0;background:none;cursor:pointer;transition:transform .8s cubic-bezier(.5,0,.75,0),opacity .6s ease .2s}
+.tag svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 4px 5px rgba(80,60,40,.3))}
+.tag .sw{transform-box:view-box;transform-origin:60px 46px;animation:swing 3.2s ease-in-out infinite}
+@keyframes swing{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.tag:focus-visible{outline:2px solid var(--wine);outline-offset:4px;border-radius:8px}
+#cover.open .tag{transform:translateY(70vh) rotate(18deg);opacity:0}
+.tap{position:absolute;z-index:6;left:0;right:0;top:66%;text-align:center;color:#8b7556;animation:pulse 2s ease-in-out infinite;transition:opacity .3s}
+#cover.open .tap{opacity:0}
+@keyframes pulse{50%{opacity:.35}}
+
+/* ---------- falling petals ---------- */
+.petals{transition:opacity .8s;position:fixed;inset:0;pointer-events:none;z-index:45;overflow:hidden;display:flex;justify-content:center}
+.petals div{position:relative;width:100%;max-width:560px;height:100%}
+.petals span{position:absolute;top:-30px;width:12px;height:10px;border-radius:12px 0 12px 0;background:linear-gradient(135deg,#e7b7b5,#c98b8b);opacity:.85;animation:fall linear infinite}
+.petals span:nth-child(3n){background:linear-gradient(135deg,#a8404c,#7a1f2b);width:10px;height:9px}
+@keyframes fall{to{transform:translate(var(--dx,40px),110vh) rotate(540deg)}}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;padding:12vh 24px 0;overflow:hidden;background:url(assets/bg.jpg) center bottom/cover no-repeat}
+.hero>*{position:relative}
+.hero .in{opacity:0}
+body.opened .hero .in{opacity:1;animation:rise 1.6s ease both 1.1s}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}}
+.names{font:500 clamp(48px,13vw,66px)/1 "Cormorant Garamond",serif;margin:18px 0 10px;color:var(--ink)}
+.names i{display:block;font-size:.5em;color:var(--wine);margin:6px 0}
+.date{display:flex;justify-content:center;align-items:center;gap:16px;margin:20px 0 14px;font-family:"Cormorant Garamond",serif}
+.date span{font-size:15px;letter-spacing:.25em;text-transform:uppercase;border-block:1px solid var(--blush);padding:4px 10px}
+.date b{font-size:58px;font-weight:500;line-height:1;color:var(--wine)}
+.venue{font:500 21px/1.3 "Cormorant Garamond",serif;letter-spacing:.06em;margin:8px 0 0}
+
+/* ---------- COUNTDOWN ---------- */
+.cd{display:flex;justify-content:center;align-items:flex-start;gap:clamp(8px,3vw,18px);margin-top:26px}
+.cd div{min-width:62px}
+.cd b{display:block;font:500 clamp(38px,11vw,52px)/1 "Cormorant Garamond",serif;color:var(--wine)}
+.cd small{font-size:11px;letter-spacing:.2em;color:var(--soft)}
+.cd .dot{color:var(--blush);font-size:26px;min-width:0;padding-top:8px}
+
+/* ---------- VERSE ---------- */
+.portrait{width:min(78%,320px);aspect-ratio:3/4;object-fit:cover;object-position:50% 100%;border-radius:160px 160px 6px 6px;border:1px solid var(--line);padding:8px;background:#fff;margin:26px auto 6px;display:block}
+blockquote{margin:28px 0 6px;font:italic 400 26px/1.3 "Cormorant Garamond",serif;text-wrap:balance}
+.ref{font-size:12px;letter-spacing:.25em;color:var(--wine)}
+.para{max-width:430px;margin:22px auto 0;color:var(--soft)}
+
+/* ---------- EVENT ---------- */
+.ev{margin-top:30px;border:1px solid var(--line);padding:36px 24px;background:rgba(250,248,244,.82);backdrop-filter:blur(2px);position:relative}
+.ev::before{content:"";position:absolute;inset:6px;border:1px solid #eadcd3;pointer-events:none}
+.ev h3{font:500 30px "Cormorant Garamond",serif;margin:0 0 8px;letter-spacing:.04em;color:var(--wine)}
+.ev .when{font-size:17px}
+.ev .where{font:500 24px "Cormorant Garamond",serif;margin:18px 0 2px}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border:1px solid var(--wine);color:var(--wine);background:transparent;font:500 12px Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .3s,color .3s}
+.btn:hover,.btn:focus-visible{background:var(--wine);color:#fff;outline:none}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+
+/* ---------- FAMILIES ---------- */
+.fam{margin-top:34px}
+.fam .who{font:500 30px/1.15 "Cormorant Garamond",serif;margin:8px 0 6px}
+.fam p{margin:0;color:var(--soft)}
+.fam .house{font-style:italic;font-family:"Cormorant Garamond",serif;font-size:19px;color:var(--ink);margin-top:4px}
+.sib{margin-top:14px}
+.amp{font:italic 44px "Cormorant Garamond",serif;color:var(--blush);margin:26px 0 0}
+.gp{display:grid;grid-template-columns:1fr 1fr;gap:22px 16px;margin-top:24px}
+.gp p{margin:6px 0 0;font:500 18px/1.3 "Cormorant Garamond",serif}
+@media(max-width:420px){.gp{grid-template-columns:1fr}}
+
+/* ---------- GALLERY ---------- */
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:28px -28px 0;padding:0 28px 8px}
+.gal img{flex:none;width:76%;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:center;border-radius:4px}
+
+/* ---------- WISHES ---------- */
+form{display:grid;gap:12px;margin-top:26px;text-align:left}
+.input{width:100%;font:16px Jost,sans-serif;color:var(--ink);background:rgba(255,255,255,.9);border:1px solid var(--line);padding:13px 14px;border-radius:2px}
+.input:focus{outline:2px solid var(--blush);outline-offset:1px}
+textarea.input{min-height:110px;resize:vertical}
+#wcount{display:block;margin:30px 0 14px;color:var(--wine);font-size:12px;letter-spacing:.22em}
+.wish{text-align:left;background:rgba(255,255,255,.88);border:1px solid #ecdfd8;padding:18px;margin-bottom:12px;display:grid;grid-template-columns:42px 1fr;gap:12px}
+.av{width:42px;height:42px;border-radius:50%;background:#f1dcdc;color:var(--wine);display:grid;place-items:center;font:600 15px Jost;letter-spacing:.05em}
+.wish b{font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.wish time{display:block;font-size:12px;color:var(--soft)}
+.wish p{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.empty{color:var(--soft);font-style:italic}
+
+/* ---------- FOOTER ---------- */
+footer{text-align:center;padding:70px 28px 0}
+footer .names{font-size:44px;margin:14px 0 10px}
+.fdate{letter-spacing:.35em;font-size:14px;color:var(--wine)}
+.bouquet{display:block;width:calc(100% + 56px);margin:30px -28px 0;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 22%);mask-image:linear-gradient(to bottom,transparent,#000 22%)}
+.music{position:fixed;right:16px;bottom:16px;z-index:40;width:48px;height:48px;border-radius:50%;border:1px solid var(--wine);background:rgba(247,243,236,.92);color:var(--wine);cursor:pointer;display:none;place-items:center;font-size:18px;box-shadow:0 4px 14px rgba(60,30,30,.15)}
+.music.show{display:grid}
+.auto{position:fixed;right:16px;bottom:72px;z-index:40;width:48px;height:48px;border-radius:50%;border:1px solid var(--wine);background:rgba(247,243,236,.92);color:var(--wine);cursor:pointer;display:none;place-items:center;font-size:18px;box-shadow:0 4px 14px rgba(60,30,30,.15)}
+.auto.show{display:grid}
+.auto.on{background:var(--wine);color:#fff}
+.music.on{animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.toast{position:fixed;left:50%;bottom:80px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:11px 18px;font-size:14px;border-radius:30px;opacity:0;transition:.4s;z-index:60;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important}.rv{opacity:1;transform:none}.petals{display:none}.hero .in{opacity:1}}
+@media print{.hero .in{opacity:1}#cover,.auto,.music,.btns,form,#wishes,.petals{display:none!important}.rv{opacity:1;transform:none}.wrap{box-shadow:none}body{background:#fff}}
+</style>
+</head>
+<body>
+
+<!-- ================= COVER ================= -->
+<div id="cover">
+  <div class="stage">
+    <div class="flap f-l"><i></i></div>
+    <div class="flap f-r"><i></i></div>
+    <div class="flap f-bot"><i></i></div>
+    <div class="flap f-top"><i></i><span class="cv-ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span></div>
+    <button class="tag" id="seal" aria-label="Open the invitation">
+      <svg viewBox="0 0 120 246" aria-hidden="true">
+        <defs>
+          <radialGradient id="pearl" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#f1ece4"/><stop offset="1" stop-color="#cfc5b6"/></radialGradient>
+          <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9d49c"/><stop offset=".5" stop-color="#b8955a"/><stop offset="1" stop-color="#8c6a35"/></linearGradient>
+          <linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8f4ec"/><stop offset="1" stop-color="#ece4d6"/></linearGradient>
+        </defs>
+        <circle cx="60" cy="25" r="22" fill="url(#gold)"/>
+        <circle cx="60" cy="25" r="18.5" fill="url(#pearl)"/>
+        <ellipse cx="54" cy="18" rx="6" ry="4" fill="#fff" opacity=".8"/>
+        <g class="sw">
+          <path d="M57 46h6v10h-6zM56 58h8v8h-8z" fill="url(#gold)"/>
+          <path d="M60,68 C68,80 86,86 100,90 C100,104 116,112 116,128 L116,182 C116,198 100,206 100,220 C86,224 68,230 60,240 C52,230 34,224 20,220 C20,206 4,198 4,182 L4,128 C4,112 20,104 20,90 C34,86 52,80 60,68 Z" fill="url(#card)" stroke="#c4b391" stroke-width="1.4"/>
+          <path transform="translate(60 154) scale(.88) translate(-60 -154)" d="M60,68 C68,80 86,86 100,90 C100,104 116,112 116,128 L116,182 C116,198 100,206 100,220 C86,224 68,230 60,240 C52,230 34,224 20,220 C20,206 4,198 4,182 L4,128 C4,112 20,104 20,90 C34,86 52,80 60,68 Z" fill="none" stroke="#b8955a" stroke-width="1"/>
+          <circle cx="60" cy="76" r="3" fill="#fff" stroke="#b8955a"/>
+          <g fill="#8b7556"><path d="M60 100l4 7-4 7-4-7z"/><circle cx="51" cy="107" r="2"/><circle cx="69" cy="107" r="2"/><path d="M60 194l4 7-4 7-4-7z"/><circle cx="51" cy="201" r="2"/><circle cx="69" cy="201" r="2"/></g>
+          <text x="60" y="149" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-style="italic" font-size="25" fill="#7a6247">Tap</text>
+          <text x="60" y="176" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-style="italic" font-size="25" fill="#7a6247">here</text>
+        </g>
+      </svg>
+    </button>
+  </div>
+</div>
+<div class="petals" aria-hidden="true"><div id="petals"></div></div>
+
+<audio id="bgm" src="assets/music.mp3" loop preload="auto"></audio>
+<button class="music" id="musicBtn" aria-label="Pause music">♪</button>
+<button class="auto" id="autoBtn" aria-label="Start auto-scroll">⇣</button>
+<div class="toast" id="toast"></div>
+
+<main class="wrap">
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="hero">
+  <div class="in">
+    <div class="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <p class="lab" style="margin:22px 0 0">Our Wedding Reception</p>
+    <h1 class="names">Shiya<i>&amp;</i>Adil</h1>
+    <div class="date"><span>Dec</span><b>23</b><span>2026</span></div>
+    <p class="lab" style="margin:0">Wednesday · 5:30 PM onwards</p>
+    <p class="venue">KT Convention Centre<br><small class="lab">Wandoor</small></p>
+  </div>
+</section>
+
+<!-- ================= COUNTDOWN ================= -->
+<section class="sec rv" id="countdown">
+  <svg class="orn" viewBox="0 0 120 14" fill="none" stroke="currentColor"><path d="M0 7h48M72 7h48M60 1l6 6-6 6-6-6z"/></svg>
+  <div class="lab" id="cdLab">Counting down</div>
+  <h2 id="cdHead">Until we celebrate</h2>
+  <div class="cd" id="cd">
+    <div><b id="d">00</b><small>DAYS</small></div><div class="dot">·</div>
+    <div><b id="h">00</b><small>HOURS</small></div><div class="dot">·</div>
+    <div><b id="m">00</b><small>MINUTES</small></div><div class="dot">·</div>
+    <div><b id="s">00</b><small>SECONDS</small></div>
+  </div>
+</section>
+
+<!-- ================= VERSE ================= -->
+<section class="sec rv" id="verse">
+  <svg class="orn" viewBox="0 0 120 14" fill="none" stroke="currentColor"><path d="M0 7h48M72 7h48M60 1l6 6-6 6-6-6z"/></svg>
+  <div class="lab">In the name of Allah</div>
+  <h2>It is our joy to welcome you</h2>
+  <img class="portrait" id="portrait" src="assets/portrait.jpg" alt="Shiya &amp; Adil" hidden>
+  <blockquote>“And He placed between you love and mercy.”</blockquote>
+  <div class="ref">QURAN 30 : 21</div>
+  <p class="para">With the blessings of Allah and our families, we request the honour of your presence and duas as we celebrate our wedding, in shaa Allah.</p>
+</section>
+
+<!-- ================= EVENT ================= -->
+<section class="sec rv" id="events">
+  <svg class="orn" viewBox="0 0 120 14" fill="none" stroke="currentColor"><path d="M0 7h48M72 7h48M60 1l6 6-6 6-6-6z"/></svg>
+  <div class="lab">The celebration</div>
+  <h2>Where &amp; when</h2>
+  <div class="ev">
+    <h3>Reception</h3>
+    <div class="when">Wednesday, 23 December 2026<br>5:30 PM onwards</div>
+    <div class="where">KT Convention Centre</div>
+    <div class="lab">Wandoor, Malappuram, Kerala</div>
+    <div class="btns">
+      <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=KT+Convention+Centre+Wandoor">View on the map</a>
+      <a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Shiya+%26+Adil+Wedding+Reception&amp;dates=20261223T120000Z/20261223T170000Z&amp;location=KT+Convention+Centre,+Wandoor&amp;details=Wedding+reception+of+Shiya+%26+Adil">Save the date</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAMILIES ================= -->
+<section class="sec rv" id="families">
+  <svg class="orn" viewBox="0 0 120 14" fill="none" stroke="currentColor"><path d="M0 7h48M72 7h48M60 1l6 6-6 6-6-6z"/></svg>
+  <div class="lab">Two families</div>
+  <h2>With their blessings</h2>
+  <div class="fam">
+    <div class="lab">The Bride</div>
+    <div class="who">Shiya Binth Siyaz</div>
+    <p>Daughter of Siyaz Valiyapeediyakkal &amp; Muhsina Siyaz</p>
+    <p class="house">Valiyapeediyakkal Mansion</p>
+    <div class="sib"><span class="lab">Siblings</span><p>Shiyan &amp; Shiyam</p></div>
+  </div>
+  <div class="amp">&amp;</div>
+  <div class="fam" style="margin-top:6px">
+    <div class="lab">The Groom</div>
+    <div class="who">Adil Noushad</div>
+    <p>Son of SM Noushad &amp; Sabira KA</p>
+    <p class="house">Karam House</p>
+    <div class="sib"><span class="lab">Sibling</span><p>Nabeel Noushad</p></div>
+  </div>
+  <div class="fam" style="margin-top:48px">
+    <div class="lab" style="color:var(--gold)">With the blessings of our grandparents</div>
+    <div class="gp">
+      <div><span class="lab">Bride’s paternal</span><p>VP Abdul Kareem &amp; Jameela Vysiar</p></div>
+      <div><span class="lab">Bride’s maternal</span><p>Late Kuppanath Ahammed Kutty &amp; Hajara Cholakkal</p></div>
+      <div><span class="lab">Groom’s paternal</span><p>Late K M Makkar &amp; Late Hawwa Umma</p></div>
+      <div><span class="lab">Groom’s maternal</span><p>Late KK Alikunju &amp; VA Suharabi</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY (shows only if photos exist) ================= -->
+<section class="sec rv" id="gallery" hidden>
+  <svg class="orn" viewBox="0 0 120 14" fill="none" stroke="currentColor"><path d="M0 7h48M72 7h48M60 1l6 6-6 6-6-6z"/></svg>
+  <div class="lab">Moments</div>
+  <h2>Gallery</h2>
+  <div class="gal" id="gal"></div>
+</section>
+
+<!-- ================= WISHES ================= -->
+<section class="sec rv" id="wishes">
+  <svg class="orn" viewBox="0 0 120 14" fill="none" stroke="currentColor"><path d="M0 7h48M72 7h48M60 1l6 6-6 6-6-6z"/></svg>
+  <div class="lab">Guest book</div>
+  <h2>Wishes &amp; blessings</h2>
+  <form id="wform">
+    <label class="lab" for="wname">Your name</label>
+    <input class="input" id="wname" maxlength="40" required autocomplete="name">
+    <label class="lab" for="wmsg">Your wish</label>
+    <textarea class="input" id="wmsg" maxlength="400" required></textarea>
+    <button class="btn" type="submit" style="justify-self:center;margin-top:6px">Send your wish</button>
+  </form>
+  <span id="wcount"></span>
+  <div id="wlist"></div>
+</section>
+
+<footer>
+  <div class="ar">بَارَكَ اللَّهُ لَكُمَا</div>
+  <div class="names">Shiya &amp; Adil</div>
+  <div class="fdate">23 · 12 · 2026</div>
+  <p class="lab" style="margin-top:8px">KT Convention Centre, Wandoor</p>
+  <p class="serif" style="font-size:20px;font-style:italic;margin:26px 0 0">With love &amp; duas, Shiya &amp; Adil.</p>
+  <div class="btns"><button class="btn" id="saveBtn">Save as PDF</button></div>
+  <img class="bouquet" src="assets/flowers.jpg" alt="">
+</footer>
+</main>
+
+<script>
+{
+/* ===== SETTINGS — edit here ===== */
+const EVENT_TIME = new Date('2026-12-23T17:30:00+05:30');
+const GALLERY = ['assets/gallery1.jpg','assets/gallery2.jpg','assets/gallery3.jpg','assets/gallery4.jpg','assets/gallery5.jpg','assets/gallery6.jpg'];
+/* Paste your Firebase web config here to make wishes shared between all guests.
+   Leave as null and wishes are only saved on each guest's own phone. */
+const FIREBASE = null; /* e.g. {apiKey:"…",authDomain:"…",databaseURL:"https://….firebaseio.com",projectId:"…"} */
+
+const $ = id => document.getElementById(id);
+const toast = t => {const e=$('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2600)};
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ----- cover + music ----- */
+const audio=$('bgm'), mb=$('musicBtn');
+let hasAudio=false;
+audio.addEventListener('canplay',()=>{hasAudio=true},{once:true});
+const setMusic=on=>{mb.classList.toggle('on',on);mb.textContent=on?'♪':'❚❚';mb.setAttribute('aria-label',on?'Pause music':'Play music')};
+let opened=false;
+const openInvite=()=>{
+  if(opened)return;opened=true;
+  $('cover').classList.add('open');
+  document.body.classList.add('opened');
+  document.body.style.overflow='';
+  audio.play().then(()=>{mb.classList.add('show');setMusic(true)}).catch(()=>{if(hasAudio)mb.classList.add('show'),setMusic(false)});
+  setTimeout(()=>{$('cover').remove()},3100);
+  setTimeout(()=>{matchMedia('(prefers-reduced-motion: reduce)').matches?ab.classList.add('show'):startAuto()},3300);
+};
+$('cover').addEventListener('click',openInvite);
+
+/* ----- gentle auto-scroll; pauses when the guest touches or scrolls, ⇣ button resumes ----- */
+let autoOn=false,lastT=0,pos=0;
+const SPEED=42; /* pixels per second */
+const ab=$('autoBtn');
+const atEnd=()=>Math.ceil(innerHeight+scrollY)>=document.documentElement.scrollHeight-2;
+const setAutoUI=()=>{ab.classList.toggle('on',autoOn);ab.textContent=autoOn?'❚❚':'⇣';ab.setAttribute('aria-label',autoOn?'Pause auto-scroll':'Start auto-scroll')};
+const stopAuto=()=>{if(!autoOn)return;autoOn=false;document.documentElement.style.scrollBehavior='';setAutoUI()};
+const step=t=>{
+  if(!autoOn)return;
+  if(lastT){pos+=SPEED*Math.min(t-lastT,100)/1000;window.scrollTo(0,pos)}
+  lastT=t;
+  if(atEnd())return stopAuto();
+  requestAnimationFrame(step);
+};
+function startAuto(){
+  ab.classList.add('show');
+  if(atEnd())return;
+  autoOn=true;lastT=0;pos=scrollY;document.documentElement.style.scrollBehavior='auto';setAutoUI();requestAnimationFrame(step);
+}
+ab.addEventListener('click',e=>{e.stopPropagation();autoOn?stopAuto():startAuto()});
+['wheel','touchstart','keydown','mousedown'].forEach(ev=>addEventListener(ev,e=>{
+  if(!opened||!autoOn)return;
+  if(e.target.closest&&(e.target.closest('#autoBtn')||e.target.closest('#musicBtn')))return;
+  stopAuto();
+},{passive:true}));
+document.body.style.overflow='hidden';
+mb.addEventListener('click',()=>{if(audio.paused){audio.play().then(()=>setMusic(true)).catch(()=>{})}else{audio.pause();setMusic(false)}});
+
+/* ----- optional photos ----- */
+/* falling petals — fade once guests scroll past the hero */
+const pBox=document.querySelector('.petals');
+addEventListener('scroll',()=>{pBox.style.opacity=scrollY>innerHeight*.7?0:1},{passive:true});
+const pw=$('petals');
+pw.innerHTML=Array.from({length:14},(_,i)=>`<span style="left:${Math.random()*100}%;--dx:${Math.round(Math.random()*120-60)}px;animation-duration:${9+Math.random()*8}s;animation-delay:${-Math.random()*16}s;transform:scale(${.7+Math.random()*.6})"></span>`).join('');
+const pi=$('portrait');
+pi.onload=()=>{pi.hidden=false};
+if(pi.complete&&pi.naturalWidth)pi.onload();
+GALLERY.forEach(src=>{const im=new Image();im.alt='';im.loading='lazy';im.onload=()=>{$('gal').appendChild(im);$('gallery').hidden=false};im.src=src});
+
+/* ----- countdown ----- */
+const pad=n=>String(n).padStart(2,'0');
+const tick=()=>{
+  let ms=EVENT_TIME-Date.now();
+  if(ms<=0){$('cdLab').textContent='Alhamdulillah';$('cdHead').textContent='The celebration has begun';$('cd').hidden=true;return}
+  const s=Math.floor(ms/1000);
+  $('d').textContent=pad(Math.floor(s/86400));$('h').textContent=pad(Math.floor(s%86400/3600));
+  $('m').textContent=pad(Math.floor(s%3600/60));$('s').textContent=pad(s%60);
+};
+tick();setInterval(tick,1000);
+
+/* ----- reveal on scroll ----- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* ----- wishes ----- */
+let wishes=[], db=null;
+const render=()=>{
+  const n=wishes.length;
+  $('wcount').textContent=n?`✦ ${n} BLESSING${n>1?'S':''} RECEIVED`:'';
+  $('wlist').innerHTML=n?wishes.slice().sort((a,b)=>b.t-a.t).map(w=>{
+    const ini=esc(w.name.trim().split(/\s+/).map(x=>x[0]).join('').slice(0,2).toUpperCase());
+    const d=new Date(w.t).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+    return `<div class="wish"><div class="av">${ini}</div><div><b>${esc(w.name)}</b><time>${esc(d)}</time><p>${esc(w.msg)}</p></div></div>`}).join('')
+    :'<p class="empty">Be the first to send your duas.</p>';
+};
+const LS='sa-wishes';
+const loadLocal=()=>{try{wishes=JSON.parse(localStorage.getItem(LS)||'[]')}catch(e){wishes=[]}render()};
+const loadScript=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+if(FIREBASE){
+  loadScript('https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js')
+  .then(()=>loadScript('https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js'))
+  .then(()=>{firebase.initializeApp(FIREBASE);db=firebase.database().ref('wishes');
+    db.limitToLast(200).on('value',snap=>{wishes=Object.values(snap.val()||{});render()})})
+  .catch(loadLocal);
+}else loadLocal();
+$('wform').addEventListener('submit',e=>{
+  e.preventDefault();
+  const w={name:$('wname').value.trim(),msg:$('wmsg').value.trim(),t:Date.now()};
+  if(!w.name||!w.msg)return;
+  if(db){db.push(w).then(()=>toast('Jazakallah khair! Your wish was sent.')).catch(()=>toast('Could not send — please try again.'))}
+  else{wishes.push(w);try{localStorage.setItem(LS,JSON.stringify(wishes))}catch(err){}render();toast('Jazakallah khair! Your wish was sent.')}
+  $('wform').reset();
+});
+
+/* ----- save as PDF (browser print dialog → Save as PDF) ----- */
+$('saveBtn').addEventListener('click',()=>{try{window.print()}catch(e){toast('Use your browser menu → Print → Save as PDF')}});
+}
+</script>
+</body>
+</html>
