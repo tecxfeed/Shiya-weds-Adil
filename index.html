@@ -335,6 +335,12 @@ const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 
 /* ----- cover + music ----- */
 const audio=$('bgm'), mb=$('musicBtn');
+/* The track has ~2s of silence at the start and ~42s of silence after 52s,
+   so loop just the part with music. Change these if you swap the song (0 and 0 = play the whole file). */
+const MUSIC_START=1.8, MUSIC_END=52.8;
+audio.addEventListener('loadedmetadata',()=>{if(MUSIC_START)audio.currentTime=MUSIC_START});
+audio.addEventListener('timeupdate',()=>{if(MUSIC_END&&audio.currentTime>=MUSIC_END)audio.currentTime=MUSIC_START});
+audio.addEventListener('ended',()=>{audio.currentTime=MUSIC_START;audio.play().catch(()=>{})});
 let hasAudio=false;
 audio.addEventListener('canplay',()=>{hasAudio=true},{once:true});
 const setMusic=on=>{mb.classList.toggle('on',on);mb.textContent=on?'♪':'❚❚';mb.setAttribute('aria-label',on?'Pause music':'Play music')};
